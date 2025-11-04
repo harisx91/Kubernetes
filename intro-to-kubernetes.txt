@@ -1,3 +1,5 @@
+Kubernetes developed by Google, and it is now open-source platform. 
+Kubernetes is a container orchestration technology that manages and deploys thousand of containers in a cluster
 Kubernetes CLI is called kube-control or kubectl
 
 kubectl run --replicas=1000 <image-name>
@@ -43,3 +45,5 @@ kubectl get nodes
 
 to run 100s of instances of application accross 100s of nodes
 kubectl run my-web-app --image=my-web-app --replicas=100
+
+

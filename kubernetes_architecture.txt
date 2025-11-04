@@ -1,0 +1,62 @@
+Node: a node is a physical or virtual machine. 
+
+What ii a node on which our application running, fails?
+Application does down
+
+so we need to have more than one nodes,
+Cluster: set of nodes grouped together, this way even if one nodes fails then we can still have other nodes running to keep our application running
+
+Master Node: Orchestration of worker nodes with kubernetes installed. 
+
+Kubernetes installed with fllowing componenetsL:
+API Server: Acts as a front end for kubernetes to interacts with kubernestes cluster
+etcd: distributed reliable key-value store, implementing logs
+scheduler: responsible for distributing work
+controller: Brain for orchestration, makes decision to bring up new container
+Container Runtime: underlyidng software that is used to run conatiners, in our case Docker
+kubelet: agent that runs on each node in a cluster
+
+Master vs worker nodes:
+
+Master Node: Master has Kube API server,etcd, controller, scheduler. 
+
+worker nodes: Containers are hosted, container runtime is installed like Docker, and kubelet agentswhich gets managed by Kube API server on the master node. 
+
+Kubectl: Used to deploy and manages application on kubernetes cluster
+kubectl run
+kubectl cluster-info
+kubectl get nodes
+
+Docker vs ContainerD
+containerd is runtime compatible and it can run independently of docker. 
+ContainerD even though part of docker, but is a seperate on its own project now. So you can install containerd without having to install docker. 
+
+Typically we ran containers using docker, but if docker is not installed then how do you run containers with just containerd?
+CLI - ctr: ctr comes with containerd, not very user friends and supprts limited features only. Only made gor debugging containerd. 
+ex: ctr images pull docker.io/library/redis:alpine
+
+Better alternative is:
+CLI - nerdctl: nerdctl privides a Docker-like CLI for containerd, nerctl supports Docker compose, nerdctl supports newest features in containerd. 
+ex: nerdctl run --name redis redis:apline
+ex: nerdctl run --name webserver 8080:80 nginx
+
+Another CLI utility for CRI is:
+CLI - crictl: crictl rpovides a CLI for CRI-compatible container runtimes, installed seperately, used to inspect and debug container runtimes and can work across containers ideally. 
+ex: crictl pull busybox
+ex: crictl images
+ex: crictl ps -a
+ex:crictl exec -i -t <container-id>
+ex: crictl logs <container-id>
+One major difference is that crictl is aware of pods compared to docker so we can use: crictl pods
+
+crictl --runtime-endpoint #To set another run time endpoint than what is set a default
+
+Container Runtime Interface(CRI) on kubernetes allows any runtime container to run on Kubernetes, as long as they adhere to Oopen Container Initiative(OCI) standard like imagespec(specification on how an image should be built) or runtimespec(how runtime should be developed)
+
+docker and kubernetes worked closely, but as kubernetes popularity grew it had to make it available to other runtime containers, so kubernetes created dockershim to support docker without the need for container runtime interface.  
+
+Container runtime examples: Docker, rkt. 
+
+containernerd: (ctr -used for debugging)
+kubernetes: Container Runtime Interface ( nerdctl -used for general purposes, crictl -used for debugging)
+
