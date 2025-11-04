@@ -1,0 +1,45 @@
+Kubernetes CLI is called kube-control or kubectl
+
+kubectl run --replicas=1000 <image-name>
+#Allows us to deploy 1000 instances of the same application
+
+kubectl scale --replicas=2000 <image-name>
+#It can scale up
+
+kubectl rolling-update <image-name> --image=web-server:2
+##It can upgrade in a single command
+
+kubectl rolling-update <image-name> --rollback
+#Allows us to roll back if application fails 
+
+What is the relationship between Docker and Kubernetes
+Kubernetes uses docker hosts to host application in form of docker host
+
+Node is a machine, either physical or virtual
+cluster: set of nodes group together
+
+who is responsible for managing cluster? information of custer stores?
+THis is where Master comes in, in Master is responsible for orchestration of worker nodes
+
+WHen you install kubernetes on a system, you are installing these components:
+API-server: API Server act as the frontend for Kubernetes, so CLI-interfaces and user-management all talk to the API server to interact with kubernetes cluster
+etcd: distributed key value store, saves logs and information
+kubelet: Agent that runs on each node in a cluster, agent is reponsible for making sure containers are running as expected
+Container Runtime: Underlying software that is used to run containers, in our case Docker
+Controller: Brain behind orchestration, makes decision to bring up new container or no
+Scheduler: responsible for distributing work or containers accross multiple nodes, 
+it looks for newly created container and assigns them to node
+
+Kubecontrol or Kubectl: Kubernetes CLI used to deploy and manage application on a kubernetes cluster
+
+kubectl run hello-minikube
+#Deploy an application
+
+kubectl cluster-information
+#information about cluster
+
+kubectl get nodes
+#used to list all nodes
+
+to run 100s of instances of application accross 100s of nodes
+kubectl run my-web-app --image=my-web-app --replicas=100
